@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidharth Jindal</title>
+<meta name="description" content="Sidharth Jindal — Math & Econ @ CWRU">
+<style>
+  :root {
+    --bg: #eef1ec;
+    --fg: #16201f;
+    --muted: #5d6866;
+    --accent: #2f6f62;
+    --link: #1b443b;
+    --divider: #c7d0c9;
+
+    --font: "Times New Roman", Times, "Liberation Serif", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121716; --fg: #e9ecea; --muted: #9aa5a2; --accent: #7cc2b1; --link: #a6d8cb; --divider: #2f3a37; color-scheme: dark;
+    }
+  }
+
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  [hidden] { display: none !important; }
+
+  main {
+    max-width: 54rem;
+    margin: 0 auto;
+    padding-block: clamp(4rem, 22vh, 12rem) 6rem;
+  }
+
+  .view {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  h1 {
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+  h2 {
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+  h3 {
+    font-family: var(--font);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  .intro {
+    max-width: 46rem;
+    margin: 0;
+  }
+  .tagline { margin: -0.75rem 0 0; color: var(--muted); }
+  .home-text { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
+  .home-photo { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: 4px; }
+  @media (min-width: 760px) {
+    .home { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: center; gap: 3rem; }
+  }
+
+  nav ul {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+  }
+  ul.sections {
+    font-style: italic;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .divider {
+    border: 0;
+    border-top: 1px solid var(--divider);
+    margin: 0;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+  a:hover { border-bottom-color: var(--link); }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a { transition: none; }
+  }
+  ul.sections a, a.plain, .intro a, .position a { color: var(--fg); }
+  ul.sections a:hover, a.plain:hover, .intro a:hover, .position a:hover { border-bottom-color: var(--fg); }
+  .intro a.underlined { border-bottom-color: var(--fg); }
+
+  /* Subpages */
+  .back {
+    font-size: 1rem;
+    justify-self: start;
+  }
+  .section-head {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .entry { display: grid; gap: 0.35rem; }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1.5rem;
+  }
+  .line > span { min-width: 0; }
+  .line .right {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .school { font-weight: 700; }
+  .degree { margin-top: 0.4rem; }
+  .degree + .note { margin-top: -0.35rem; }
+  .note {
+    font-style: italic;
+    color: var(--muted);
+    padding-left: 1.25rem;
+  }
+
+  .course-group { display: grid; gap: 0.25rem; }
+  .course-group ul { margin: 0; padding-left: 1.4rem; }
+
+  .orgs { display: grid; gap: 1.25rem; }
+  .org { display: grid; gap: 0.15rem; }
+  .org > a.school { justify-self: start; color: var(--fg); }
+  .org > a.school:hover { border-bottom-color: var(--fg); }
+  .role { padding-left: 1.25rem; }
+  .awards { display: grid; gap: 0.4rem; }
+
+  .prof { color: var(--muted); }
+  .course-list {
+    display: grid;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--divider);
+  }
+  .course { display: grid; gap: 0.1rem; padding-block: 1.1rem; }
+  .course + .course { border-top: 1px solid var(--divider); }
+  .course-title { font-weight: 700; }
+
+  .positions { display: grid; gap: 1.4rem; }
+  .position { display: grid; gap: 0.3rem; }
+  .position .prof { font-weight: 400; }
+  .position .sub { font-style: italic; margin-top: -0.25rem; }
+  .position .sub a { color: inherit; }
+  .position .sub a:hover { border-bottom-color: currentColor; }
+  .position ul { margin: 0; padding-left: 1.4rem; }
+  .position li { font-style: normal; color: var(--fg); }
+
+  .pubs { display: grid; gap: 1.4rem; }
+  .pub-group { display: grid; gap: 0.4rem; }
+  .pub-group h3 { font-style: normal; font-weight: 700; color: var(--fg); }
+  .cites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .cites li { padding-left: 1.5rem; text-indent: -1.5rem; }
+  .cites.numbered li { padding-left: 2.6rem; text-indent: -2.6rem; }
+  .cites .tag {
+    display: inline-block;
+    width: 2.6rem;
+    text-indent: 0;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <section class="view home" id="view-home">
+    <div class="home-text">
+    <h1>Sidharth Jindal</h1>
+    <p class="tagline">Math &amp; Econ @ CWRU</p>
+    <nav aria-label="Site sections">
+      <ul class="sections">
+        <li><a href="#about">About</a> &amp; <a href="#contact">Contact</a></li>
+        <li><a href="#undergraduate-career">Undergraduate Career</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#latex-creations">LaTeX Creations</a></li>
+      </ul>
+    </nav>
+    </div>
+    <img class="home-photo" src="photo.jpg" width="800" height="944" alt="Sidharth Jindal with his family in front of the U.S. Capitol">
+  </section>
+
+  <section class="view" id="view-undergraduate-career" hidden>
+    <a class="back" href="#home">← Sidharth Jindal</a>
+    <h1>Undergraduate Career</h1>
+
+    <div class="entry">
+      <div class="line">
+        <span class="school">Case Western Reserve University | Cleveland, OH</span>
+        <span class="right">August 2023 – May 2027</span>
+      </div>
+      <div class="line degree">
+        <span>M.S. Mathematics</span>
+        <span class="right">GPA: 4.00/4.00</span>
+      </div>
+      <div class="note">Thesis Track</div>
+      <div class="line degree">
+        <span>B.S. Mathematics, Secondary Major in Economics</span>
+        <span class="right">GPA: 4.00/4.00</span>
+      </div>
+      <div class="note">With Honors</div>
+    </div>
+
+    <div class="section-head">
+      <h2>Memorable Coursework</h2>
+      <hr class="divider">
+    </div>
+
+    <div class="course-group">
+      <ul>
+        <li>Abstract Algebra</li>
+        <li>Microeconomic Theory</li>
+        <li>Law and Economics</li>
+        <li>Complex Analysis</li>
+        <li>Econometrics</li>
+        <li>Linear Algebra</li>
+        <li>Real Analysis I &amp; II</li>
+        <li>Mathematical Modeling</li>
+        <li>Industrial Strategy</li>
+        <li>Advanced Econometrics</li>
+        <li>Introduction to Probability</li>
+        <li>Differential Geometry</li>
+        <li>Bayesian Scientific Computing</li>
+        <li>Computational Fluid Mechanics</li>
+      </ul>
+    </div>
+
+    <div class="section-head">
+      <h2>Relevant Extracurriculars</h2>
+      <hr class="divider">
+    </div>
+
+    <div class="orgs">
+      <div class="org">
+        <a class="school" href="https://cwrujoe.org" target="_blank" rel="noopener">CWRU Journal of Economics</a>
+        <div class="line role"><span>Vice President of Research</span><span class="right">December 2025 – May 2027</span></div>
+        <div class="line role"><span>Research Lead</span><span class="right">May 2025 – December 2025</span></div>
+        <div class="line role"><span>Research Analyst</span><span class="right">September 2023 – May 2025</span></div>
+      </div>
+
+      <div class="org">
+        <a class="school" href="https://community.case.edu/wes/home/" target="_blank" rel="noopener">Weatherhead Economics Society</a>
+        <div class="line role"><span>Senior Representative</span><span class="right">May 2026 – May 2027</span></div>
+        <div class="line role"><span>Vice President</span><span class="right">May 2025 – May 2026</span></div>
+        <div class="line role"><span>Risk Manager</span><span class="right">May 2024 – May 2025</span></div>
+        <div class="line role"><span>Freshman Representative</span><span class="right">December 2023 – May 2024</span></div>
+      </div>
+
+      <div class="org">
+        <a class="school" href="https://community.case.edu/quants/home/" target="_blank" rel="noopener">CWRU Quantitative Finance Society</a>
+        <div class="line role"><span>Vice President of Education</span><span class="right">August 2024 – December 2025</span></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Awards</h2>
+      <hr class="divider">
+    </div>
+
+    <div class="awards">
+      <div class="line"><span>Howard T. McMyler Award for Outstanding Performance in Economics</span><span class="right">April 2026</span></div>
+      <div class="line"><span>Barry Goldwater Nominee</span><span class="right">March 2026</span></div>
+      <div class="line"><span>Max Morris Prize for Outstanding Undergraduate in Mathematics</span><span class="right">April 2025</span></div>
+      <div class="line"><span>Economics Department Award for Service</span><span class="right">April 2025</span></div>
+      <div class="line"><span>Undergraduate Research Office STEM Grant Winner</span><span class="right">March 2025</span></div>
+      <div class="line"><span>Junior-Senior Scholarship Recipient</span><span class="right">February 2025</span></div>
+      <div class="line"><span>Eagle Scout</span><span class="right">February 2021</span></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-teaching" hidden>
+    <a class="back" href="#home">← Sidharth Jindal</a>
+    <h1>Teaching</h1>
+
+    <div class="course-list">
+      <div class="course">
+        <span class="course-title">Capstone Research in Economics (ECON 395)</span>
+        <span class="prof">Spring 2026, Spring 2027 for Dr. David Clingingsmith and Dr. Mark Schweitzer</span>
+      </div>
+      <div class="course">
+        <span class="course-title">Economics of Innovation and Entrepreneurship (ECON 369)</span>
+        <span class="prof">Fall 2025 for Dr. Scott Shane</span>
+      </div>
+      <div class="course">
+        <span class="course-title">Econometrics (ECON 326)</span>
+        <span class="prof">Spring 2025, Spring 2026 for Dr. Mark Votruba</span>
+        <span class="prof">Fall 2025 for Dr. Daniel Shoag</span>
+      </div>
+      <div class="course">
+        <span class="course-title">Intermediate Microeconomic Theory (ECON 309)</span>
+        <span class="prof">Spring 2024 – Spring 2025 for Dr. Heyu Xiong</span>
+      </div>
+      <div class="course">
+        <span class="course-title">Introduction to Microeconomics (ECON 102)</span>
+        <span class="prof">Fall 2024 – Summer 2025 for Dr. Jenny Hawkins</span>
+      </div>
+      <div class="course">
+        <span class="course-title">Introduction to Macroeconomics (ECON 103)</span>
+        <span class="prof">Fall 2024 for Mr. Peter Hammack</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-about" hidden>
+    <a class="back" href="#home">← Sidharth Jindal</a>
+    <h1>About</h1>
+    <p class="intro">Hey! I'm Sid, a senior at <a href="https://case.edu/" target="_blank" rel="noopener">CWRU</a> studying <a href="https://mathstats.case.edu/" target="_blank" rel="noopener">Math</a> &amp; <a href="https://case.edu/weatherhead/about/departments/economics" target="_blank" rel="noopener">Economics</a>. I've been working on research in both of these areas and am broadly interested in developing statistical methods for physical problems. My hobbies include watching Chicago sports, coffee-making, and photography.</p>
+    <p class="intro">I love meeting new people — please feel free to <a class="underlined" href="#contact">reach out</a>!</p>
+  </section>
+
+  <section class="view" id="view-contact" hidden>
+    <a class="back" href="#home">← Sidharth Jindal</a>
+    <h1>Contact</h1>
+    <div class="awards">
+      <div class="line"><span>Email</span><span class="right"><a class="plain" href="mailto:bayesian@case.edu">bayesian@case.edu</a></span></div>
+      <div class="line"><span>LinkedIn</span><span class="right"><a class="plain" href="https://www.linkedin.com/in/sidj3/" target="_blank" rel="noopener">linkedin.com/in/sidj3</a></span></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-latex-creations" hidden>
+    <a class="back" href="#home">← Sidharth Jindal</a>
+    <h1>LaTeX Creations</h1>
+
+    <div class="section-head">
+      <h2>Class Notes</h2>
+      <hr class="divider">
+    </div>
+
+    <p class="intro">I've written up notes for some courses I've taken.</p>
+
+    <div class="course-group">
+      <ul>
+        <li><a class="plain" href="https://drive.google.com/file/d/1YO4fuP5eQNJaTVQ15aIqhdayAsT4hI4E/view?usp=sharing" target="_blank" rel="noopener">Microeconomic Theory</a></li>
+        <li><a class="plain" href="https://drive.google.com/file/d/1Ctz9dFkqyDMXxcE52cJMv0JXb1FTpnvE/view?usp=sharing" target="_blank" rel="noopener">Law and Economics</a></li>
+        <li><a class="plain" href="https://drive.google.com/file/d/1d-Ix9Jq5qEG24KHW3_jj_WfJGpPUOi4u/view?usp=sharing" target="_blank" rel="noopener">Linear Algebra</a></li>
+        <li><a class="plain" href="https://drive.google.com/file/d/1ZUpfACsAqEwn0uIOk0M9zVItuNeVJ0Ky/view?usp=sharing" target="_blank" rel="noopener">Complex Analysis</a></li>
+        <li><a class="plain" href="https://drive.google.com/file/d/1ukmlKl6hLfYepAMjZyrmSRAx_-Gens0U/view?usp=sharing" target="_blank" rel="noopener">Probability Theory</a></li>
+      </ul>
+    </div>
+
+    <div class="section-head">
+      <h2>Journal of Economics</h2>
+      <hr class="divider">
+    </div>
+
+    <p class="intro">The <a href="https://cwrujoe.org" target="_blank" rel="noopener">CWRU Journal of Economics</a> publishes a journal and a magazine each semester. I've typeset each of these products since Fall 2025 and attached a link to them below.</p>
+
+    <div class="course-group">
+      <ul>
+        <li><a class="plain" href="https://cwrujoe.org/assets/25d5516827b0d7b6c416.pdf?filename=JoE+Magazine+V2+Spring+26.pdf" target="_blank" rel="noopener">Spring 2026 Magazine</a></li>
+        <li><a class="plain" href="https://cwrujoe.org/assets/db90e7bcaa05a478639b.pdf?filename=JoE+Magazine+V1+25+Fall.pdf" target="_blank" rel="noopener">Fall 2025 Magazine</a></li>
+        <li><a class="plain" href="https://cwrujoe.org/assets/76766b31a89c7e7c1a80.pdf?filename=JoE+Journal+V5+25+Fall.pdf" target="_blank" rel="noopener">Fall 2025 Journal</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="view" id="view-research" hidden>
+    <a class="back" href="#home">← Sidharth Jindal</a>
+    <h1>Research</h1>
+
+    <div class="section-head">
+      <h2>Research Interests</h2>
+      <hr class="divider">
+    </div>
+
+    <p class="intro">Inverse Problems, Physical Modeling, Statistical Inference, Uncertainty Quantification</p>
+
+    <div class="section-head">
+      <h2>Research Experience</h2>
+      <hr class="divider">
+    </div>
+
+    <div class="positions">
+      <div class="position">
+        <div class="line"><span class="school">Research Scholar | <a href="https://mathstats.case.edu/" target="_blank" rel="noopener">CWRU Department of Math, Applied Math, and Statistics</a></span><span class="right">January 2025 – Present</span></div>
+        <span class="prof sub">Supervised by <a href="https://sites.google.com/view/anujabhishek/home" target="_blank" rel="noopener">Dr. Anuj Abhishek</a></span>
+        <ul>
+          <li>Researching Bayesian Inverse Problems and machine learning theory for its applications to improve medical imaging</li>
+          <li>Developing theoretical results related to Deep Generative Models and inference in function spaces, testing algorithms using CWRU’s High Performance Computers</li>
+        </ul>
+      </div>
+
+      <div class="position">
+        <div class="line"><span class="school">Honors Thesis | <a href="https://case.edu/weatherhead/about/departments/economics" target="_blank" rel="noopener">CWRU Department of Economics</a></span><span class="right">August 2025 – May 2026</span></div>
+        <span class="prof sub">Advisor: <a href="https://case.edu/weatherhead/about/faculty-and-staff-directory/jenny-hawkins" target="_blank" rel="noopener">Dr. Jenny Hawkins</a></span>
+        <ul>
+          <li>Studying uses for Bayesian analysis in securities litigation</li>
+          <li>Developing novel methods related to time series analysis for predicting security prices in litigation contexts</li>
+        </ul>
+      </div>
+
+      <div class="position">
+        <div class="line"><span class="school">Research Assistant | <a href="https://case.edu/weatherhead/about/departments/economics" target="_blank" rel="noopener">CWRU Department of Economics</a></span><span class="right">April 2025 – December 2025</span></div>
+        <span class="prof sub"><a href="https://case.edu/weatherhead/about/faculty-and-staff-directory/susan-helper" target="_blank" rel="noopener">Dr. Susan Helper</a>, Dr. Resem Makan, <a href="https://case.edu/weatherhead/about/faculty-and-staff-directory/daniel-shoag" target="_blank" rel="noopener">Dr. Daniel Shoag</a></span>
+        <ul>
+          <li>Assisting with NSF-funded research on the influence of National Labs on innovation and prosperity</li>
+          <li>Work includes data cleaning, creating data visualizations, regression analysis, archival research</li>
+        </ul>
+      </div>
+
+      <div class="position">
+        <div class="line"><span class="school">Research Assistant | <a href="https://case.edu/weatherhead/about/departments/economics" target="_blank" rel="noopener">CWRU Department of Economics</a></span><span class="right">August 2025 – May 2026</span></div>
+        <span class="prof sub">Dr. Scott Shane, Dr. Roman Sheremeta, Dr. Sining Wang, and Dr. Heyu Xiong</span>
+        <ul>
+          <li>Assisting with research studying the use of artificial intelligence in teaching</li>
+          <li>Responsible for managing multiple experimental trials within the department and monitoring research assistants</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Publications, Preprints, and Presentations</h2>
+      <hr class="divider">
+    </div>
+
+    <div class="pubs">
+      <div class="pub-group">
+        <h3>Presentations</h3>
+        <ul class="cites">
+          <li>S. Jindal, <i>Time Series Improvements for Bayesian Analysis in Event Studies Securities Litigation</i>, Federal Reserve Bank of Cleveland Undergraduate Research Conference, 2026</li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>In Preparation for Submission / Submitted</h3>
+        <ul class="cites">
+          <li>A. Abhishek and S. Jindal, <i>Towards Better Priors for Bayesian Inversion: Leveraging Generative Models for Learning Priors.</i></li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>In Progress</h3>
+        <ul class="cites">
+          <li>S. Jindal and J. Hawkins, <i>Time Series Improvements for Bayesian Analysis in Event Studies Securities Litigation.</i></li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3>Research Assistant for</h3>
+        <ul class="cites numbered">
+          <li><span class="tag">[II]</span> S. Shane, R. Sheremeta, S. Wang, H. Xiong, <i>A Turing Test for Academic Evaluation: Detection, Grades, and Student Satisfaction in a Field Experiment</i></li>
+          <li><span class="tag">[I]</span> S. Helper, R. Makan, D. Shoag, <i>Knowledge Spillovers and Local Outcomes: An Existence Proof from the Establishment of the National Labs</i>, NBER Working Paper</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var views = {
+      "about": "view-about",
+      "contact": "view-contact",
+      "undergraduate-career": "view-undergraduate-career",
+      "research": "view-research",
+      "teaching": "view-teaching",
+      "latex-creations": "view-latex-creations"
+    };
+    function show() {
+      var key = (location.hash || "").replace(/^#/, "");
+      var target = views[key] || "view-home";
+      document.querySelectorAll(".view").forEach(function (v) {
+        v.hidden = v.id !== target;
+      });
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", show);
+    show();
+  })();
+</script>
+</body>
+</html>
